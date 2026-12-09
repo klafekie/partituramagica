@@ -24,6 +24,7 @@ namespace PartituraMagica.Lib.Domain
 		void ClearPartituraInfo();
 
 		void MessageBox(string text);
+		bool Confirm(string message);
 		void CloseAndExit();
 		bool Activate();
 	}

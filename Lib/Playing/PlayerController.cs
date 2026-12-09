@@ -55,6 +55,7 @@ namespace PartituraMagica.Lib.Playing
 		}
 
 		public double XPos => _positionHolder.XPos;
+		public bool IsPaused => _speedManager.IsPaused;
 
 		public void GoToNextPart()
 		{

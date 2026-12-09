@@ -108,6 +108,13 @@ namespace PartituraMagica.Test
 			return Factory.Create<SplitBoxCommand>();
 		}
 
+		protected RemoveSplitterCommand CreateRemoveSplitterCommand(Point pos, bool confirmResult)
+		{
+			mainWindow.Setup(w => w.CurrentMousePosition).Returns(pos);
+			mainWindow.Setup(w => w.Confirm(It.IsAny<string>())).Returns(confirmResult);
+			return Factory.Create<RemoveSplitterCommand>();
+		}
+
 		protected SelectBoxCommand CreateSelectItemCommand(Point pos)
 		{
 			mainWindow.Setup(w => w.CurrentMousePosition).Returns(pos);

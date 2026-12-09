@@ -228,6 +228,17 @@ namespace PartituraMagica
 			PaintPage(panel, labelProvider);
 		}
 
+		public bool RemoveSplitterAt(Point pos, IDrawingPanel panel, ILabelProvider labelProvider)
+		{
+			if (!IsAnyBoxSelected()) return false;
+			int removedId = SelectedBox.RemoveSplitterAt(pos);
+			if (removedId == -1) return false;
+			_hasChanges = true;
+			panel.RemoveRectangle(removedId);
+			PaintPage(panel, labelProvider);
+			return true;
+		}
+
 		public void SelectBoxAt(Point pos, IDrawingPanel panel)
 		{
 			Box b = GetBoxAt(pos);

@@ -312,6 +312,45 @@ namespace PartituraMagica.Test
 		}
 
 		[Test]
+		public void TestRemoveSplitter()
+		{
+			const double extra = 30;
+			double top = 200 - BoxH;
+			double height = BoxH + extra;
+
+			// Setup: box enlarged to 50px wide with extra height (BoxContent area needed to hit splitter)
+			CreateAddBoxCommand(new Point(100, 200)).Execute();
+			Update(Shape.BoxRightBottomCorner, 100, 200, 140, 200 + extra);
+			CreateSplitBoxCommand(new Point(125, 200)).Execute();
+			Assert.AreEqual(2, panel.Rectangles.Count);
+
+			// CanExecute: false when not on splitter, true when on splitter
+			Assert.False(CreateRemoveSplitterCommand(new Point(100, 195), confirmResult: true).CanExecute());
+			Assert.True(CreateRemoveSplitterCommand(new Point(125, 195), confirmResult: true).CanExecute());
+
+			// Decline confirmation → no change
+			CreateRemoveSplitterCommand(new Point(125, 195), confirmResult: false).Execute();
+			Assert.AreEqual(2, panel.Rectangles.Count);
+
+			// Confirm → splitter and its auto-label removed, back to one rect
+			AssertPanelContains(new Rect(90, top, 35, height), "A");
+			AssertPanelContains(new Rect(125, top, 15, height), "B");
+			CreateRemoveSplitterCommand(new Point(125, 195), confirmResult: true).Execute();
+			AssertPanelContains(new Rect(90, top, 50, height), "A");
+			Assert.AreEqual(1, panel.Rectangles.Count);
+
+			// Label on right is simply deleted (no migration)
+			CreateSplitBoxCommand(new Point(125, 200)).Execute();
+			Assert.AreEqual(2, panel.Rectangles.Count);
+			AssertPanelContains(new Rect(125, top, 15, height), "B"); // right col labelled
+
+			CreateRemoveSplitterCommand(new Point(125, 195), confirmResult: true).Execute();
+			// merged col: left col was unlabelled, right label deleted → still first part → "A"
+			AssertPanelContains(new Rect(90, top, 50, height), "A");
+			Assert.AreEqual(1, panel.Rectangles.Count);
+		}
+
+		[Test]
 		public void TestUpdateRightMargin()
 		{
 			CreateAddBoxCommand(new Point(100, 100)).Execute();

@@ -122,6 +122,12 @@ namespace PartituraMagica.App
 			System.Windows.MessageBox.Show(text);
 		}
 
+		public bool Confirm(string message)
+		{
+			return System.Windows.MessageBox.Show(message, "Confirm",
+				MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+		}
+
 
 		public void CloseAndExit()
 		{
@@ -224,7 +230,11 @@ namespace PartituraMagica.App
 			}
 			else
 			{
-				_commandFactory.Create("SplitBox").TryExecute();
+				UpdateMouseShape();
+				if (CurrentMouseShape == Shape.BoxSplitter)
+					_commandFactory.Create("RemoveSplitter").TryExecute();
+				else
+					_commandFactory.Create("SplitBox").TryExecute();
 			}
 
 			UpdateMouseShape();

@@ -31,6 +31,7 @@ namespace PartituraMagica.Lib.Playing
 
 		void DecreaseSpeed();
 		void IncreaseSpeed();
+		bool IsPaused { get; }
 		void TogglePause();
 		void ScrollForward();
 		void Pause();

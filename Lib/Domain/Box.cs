@@ -143,6 +143,14 @@ namespace PartituraMagica
 				return result;
 			}
 
+			internal void Remove(int splitterId)
+			{
+				double key = (from entry in this.splitters
+							  where entry.Value == splitterId
+							  select entry.Key).Single();
+				this.splitters.Remove(key);
+			}
+
 			public bool MoveSplitter(double deltaX, int id, Size boxSize)
 			{
 				if (deltaX == 0) return false;
@@ -603,6 +611,16 @@ namespace PartituraMagica
 		internal bool IsLeftSelected()
 		{
 			return this.selectedId == this.id;
+		}
+
+		internal int RemoveSplitterAt(Point pos)
+		{
+			int splitterId = FindSplitterAt(pos);
+			if (splitterId == -1)
+				return -1;
+			this.labelIds.Remove(splitterId);
+			this.splitters.Remove(splitterId);
+			return splitterId;
 		}
 
 		public BoxJsonMemento ToMemento()

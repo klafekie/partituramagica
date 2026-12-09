@@ -25,7 +25,10 @@ namespace PartituraMagica.App.Player
 				switch (e.KeyCode)
 				{
 					case Keys.Escape:
-						_playerView.Close();
+						if (_playerController.IsPaused || _playerController.IsPartituraFinished())
+							_playerView.Close();
+						else
+							_playerController.Pause();
 						break;
 					case Keys.Oemplus:
 					case Keys.Add:

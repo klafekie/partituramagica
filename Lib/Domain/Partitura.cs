@@ -149,6 +149,12 @@ namespace PartituraMagica
 			GetPage(pageIndex).SplitSelectedBox(pos, panel, this.labelProvider);
 		}
 
+		public bool RemoveSplitterOnSelectedBox(int pageIndex, Point pos, IDrawingPanel panel)
+		{
+			this.labelProvider.PageIndex = pageIndex;
+			return GetPage(pageIndex).RemoveSplitterAt(pos, panel, this.labelProvider);
+		}
+
 		public string PartPattern
 		{
 			get
