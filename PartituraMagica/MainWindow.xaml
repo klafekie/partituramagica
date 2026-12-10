@@ -78,9 +78,14 @@
 			<Separator/>
 			<Button Command="{x:Static app:MainWindow.StartPlayer}" ToolTip="Start Player (Space)"><fa:IconImage Icon="Play" Height="16" Width="16"/></Button>
 		</ToolBar>
-		<ScrollViewer HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible">
+		<ScrollViewer x:Name="ScrollView" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible"
+		              PreviewMouseWheel="ScrollView_PreviewMouseWheel">
 			<Canvas Name="PageCanvas" MouseMove="PageCanvas_MouseMove"
-                MouseLeftButtonDown="PageCanvas_MouseDown" MouseLeftButtonUp="PageCanvas_MouseUp" />
+                MouseLeftButtonDown="PageCanvas_MouseDown" MouseLeftButtonUp="PageCanvas_MouseUp">
+				<Canvas.LayoutTransform>
+					<ScaleTransform x:Name="PageZoom" ScaleX="1" ScaleY="1"/>
+				</Canvas.LayoutTransform>
+			</Canvas>
 		</ScrollViewer>
 	</DockPanel>
 </Window>

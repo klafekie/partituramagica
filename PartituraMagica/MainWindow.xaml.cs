@@ -20,6 +20,9 @@ namespace PartituraMagica.App
 		private readonly ICommandFactory _commandFactory;
 		private readonly ICommandParameters _controller;
 		private bool _initialized;
+		private double _zoom = 1.0;
+		private const double ZoomMin = 0.1;
+		private const double ZoomMax = 8.0;
 
 		public static RoutedUICommand AddPage { get; } = new
 			RoutedUICommand("Add ...", "AddPages", typeof(MainWindow));
@@ -243,6 +246,57 @@ namespace PartituraMagica.App
 		private void PageCanvas_MouseUp(object sender, MouseButtonEventArgs e)
 		{
 			CurrentMouseShape = Shape.NothingSpecial;
+		}
+
+		private void ApplyZoom(double newZoom, System.Windows.Point? mouseInViewport)
+		{
+			newZoom = Math.Max(ZoomMin, Math.Min(ZoomMax, newZoom));
+			double oldZoom = _zoom;
+			_zoom = newZoom;
+			PageZoom.ScaleX = _zoom;
+			PageZoom.ScaleY = _zoom;
+
+			System.Windows.Point pivot = mouseInViewport
+				?? new System.Windows.Point(ScrollView.ViewportWidth / 2, ScrollView.ViewportHeight / 2);
+
+			double pageX = (ScrollView.HorizontalOffset + pivot.X) / oldZoom;
+			double pageY = (ScrollView.VerticalOffset + pivot.Y) / oldZoom;
+			ScrollView.ScrollToHorizontalOffset(pageX * newZoom - pivot.X);
+			ScrollView.ScrollToVerticalOffset(pageY * newZoom - pivot.Y);
+		}
+
+		private void ScrollView_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+		{
+			if (Keyboard.Modifiers == ModifierKeys.Control)
+			{
+				System.Windows.Point mousePos = e.GetPosition(ScrollView);
+				double factor = e.Delta > 0 ? 1.1 : 1.0 / 1.1;
+				ApplyZoom(_zoom * factor, mousePos);
+				e.Handled = true;
+			}
+		}
+
+		protected override void OnKeyDown(KeyEventArgs e)
+		{
+			base.OnKeyDown(e);
+			if (Keyboard.Modifiers == ModifierKeys.Control)
+			{
+				if (e.Key == Key.OemPlus || e.Key == Key.Add)
+				{
+					ApplyZoom(_zoom * 1.25, null);
+					e.Handled = true;
+				}
+				else if (e.Key == Key.OemMinus || e.Key == Key.Subtract)
+				{
+					ApplyZoom(_zoom / 1.25, null);
+					e.Handled = true;
+				}
+				else if (e.Key == Key.D0 || e.Key == Key.NumPad0)
+				{
+					ApplyZoom(1.0, null);
+					e.Handled = true;
+				}
+			}
 		}
 
 		private void WindowClosing(object sender, CancelEventArgs e)
