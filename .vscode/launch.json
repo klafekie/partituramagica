@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "PartituraMagica",
+    "type": "coreclr",
+    "request": "launch",
+    "preLaunchTask": "build",
+    "program": "${workspaceFolder}/PartituraMagica/bin/Debug/net9.0-windows/PartituraMagica.dll",
+    "cwd": "${workspaceFolder}/PartituraMagica",
+    "console": "internalConsole"
+  }]
+}
