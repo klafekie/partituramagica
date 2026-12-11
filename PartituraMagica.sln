@@ -4,10 +4,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 16.0.30804.86
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{C38A6B95-50A7-4B4F-9777-E14CE25B92F4}"
-	ProjectSection(SolutionItems) = preProject
-		Quickstart.doc = Quickstart.doc
-		ReleaseNotes.doc = ReleaseNotes.doc
-	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PartituraMagica", "PartituraMagica\PartituraMagica.csproj", "{F4FB7379-8F4F-4EBB-AEE4-74A2C37F5642}"
 	ProjectSection(ProjectDependencies) = postProject
