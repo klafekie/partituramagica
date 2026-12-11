@@ -16,6 +16,8 @@ namespace PartituraMagica.Lib.Domain
 
 		bool IsEnabled { get; set; }
 
+		float EditorZoom { get; set; }
+
 		Point? CurrentMousePosition { get; }
 		Point? PreviousMousePosition { get; }
 		Shape CurrentMouseShape { get; }

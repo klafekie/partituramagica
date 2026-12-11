@@ -9,6 +9,8 @@
 	{
 		string Path { get; }
 
+		string RuntimePath { get; }
+
 		Partitura Partitura { get; }
 
 		bool IsOpen { get; }

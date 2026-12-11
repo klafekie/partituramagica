@@ -49,6 +49,8 @@ namespace PartituraMagica.Lib.Domain
 
 		public string Path { get; private set; }
 
+		public string RuntimePath => Path?.Replace(".partitura2", ".runtime2");
+
 		public Partitura Partitura { get; private set; }
 
 		public void Open(string path, Partitura partitura)

@@ -97,6 +97,12 @@ namespace PartituraMagica.App
 
 		public Shape CurrentMouseShape { get; set; }
 
+		public float EditorZoom
+		{
+			get => (float)_zoom;
+			set => ApplyZoom(value, null);
+		}
+
 		public Point? PreviousMousePosition { get; set; }
 		public Point? CurrentMousePosition { get; set; }
 

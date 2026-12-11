@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using PartituraMagica.Lib.Domain;
-using PartituraMagica.Lib.Playing;
 
 #endregion
 
@@ -14,16 +13,18 @@ namespace PartituraMagica.Lib.PartituraCommands
 	{
 		private readonly ICommandFactory _commandFactory;
 		private readonly IMainWindow _mainWindow;
+		private readonly IRuntimeRepository _runtimeRepository;
 		private readonly ITextureCache _textureCache;
 		public string Path { get; set; }
 
 		public OpenCommand(ICommandParameters p, IMainWindow mainWindow, ICommandFactory commandFactory,
-			ITextureCache textureCache)
+			ITextureCache textureCache, IRuntimeRepository runtimeRepository)
 			: base(p)
 		{
 			_mainWindow = mainWindow;
 			_commandFactory = commandFactory;
 			_textureCache = textureCache;
+			_runtimeRepository = runtimeRepository;
 		}
 
 		public void Execute()
@@ -47,6 +48,9 @@ namespace PartituraMagica.Lib.PartituraCommands
 					_commandFactory.Create<ShowFirstPageCommand>().TryExecute();
 					_mainWindow.PartPattern = P.Active.Partitura.PartPattern;
 					_mainWindow.ShowPartituraInfo(P.Active);
+
+					PlayerMemento runtime = _runtimeRepository.Load(P.Active.RuntimePath);
+					_mainWindow.EditorZoom = runtime.EditorZoom;
 				}
 			}
 		}

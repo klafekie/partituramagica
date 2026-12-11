@@ -19,6 +19,7 @@ namespace PartituraMagica.Lib
 			For<ISpeedManager>().Use<SpeedManager>().Singleton();
 			For<IZoomManager>().Use<ZoomManager>().Singleton();
 			For<IPlayerController>().Use<PlayerController>().Singleton();
+			For<IRuntimeRepository>().Use<RuntimeRepository>().Singleton();
 			For<BoxLayouter>().Use<BoxLayouter>();
 			For<SystemFinder>().Use<SystemFinder>();
 		}

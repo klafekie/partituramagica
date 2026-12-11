@@ -5,7 +5,6 @@
 #region usings
 
 using System.Collections.Generic;
-using System.Text.Json;
 using PartituraMagica.Lib.Domain;
 
 #endregion
@@ -15,16 +14,16 @@ namespace PartituraMagica.Lib.Playing
 	internal class PlayerController : IPlayerController
 	{
 		private readonly IEditedPartitura _editedPartitura;
-		private readonly IFileSystem _fileSystem;
 		private readonly IPartNavigator _navigator;
 		private readonly PlayerPositionHolder _positionHolder;
+		private readonly IRuntimeRepository _runtimeRepository;
 		private readonly ISnippetManager _snippetManager;
 		private readonly ISpeedManager _speedManager;
 		private readonly IZoomManager _zoomManager;
 		private string _partituraRuntimePath;
 
 		public PlayerController(IPartNavigator navigator, ISnippetManager snippetManager, ISpeedManager speedManager,
-			IZoomManager zoomManager, PlayerPositionHolder positionHolder, IFileSystem fileSystem,
+			IZoomManager zoomManager, PlayerPositionHolder positionHolder, IRuntimeRepository runtimeRepository,
 			IEditedPartitura editedPartitura)
 		{
 			_navigator = navigator;
@@ -32,7 +31,7 @@ namespace PartituraMagica.Lib.Playing
 			_speedManager = speedManager;
 			_zoomManager = zoomManager;
 			_positionHolder = positionHolder;
-			_fileSystem = fileSystem;
+			_runtimeRepository = runtimeRepository;
 			_editedPartitura = editedPartitura;
 		}
 
@@ -184,11 +183,11 @@ namespace PartituraMagica.Lib.Playing
 		{
 			_snippetManager.Finish();
 
-			PlayerMemento memento = new PlayerMemento();
+			PlayerMemento memento = _runtimeRepository.Load(_partituraRuntimePath);
 			_speedManager.ToMemento(memento);
 			_zoomManager.ToMemento(memento);
 
-			SavePlayer(memento, _partituraRuntimePath);
+			_runtimeRepository.Save(_partituraRuntimePath, memento);
 
 			if (_snippetManager.HasChanges)
 				_editedPartitura.Partitura.Snippets = _snippetManager.ToMemento();
@@ -226,25 +225,11 @@ namespace PartituraMagica.Lib.Playing
 
 			_navigator.Init(partitura, playerView);
 
-			var memento = LoadPlayer(_partituraRuntimePath);
+			var memento = _runtimeRepository.Load(_partituraRuntimePath);
 			_zoomManager.Init(memento);
 			_speedManager.Init(memento, playerView);
 
 			_snippetManager.Init(_editedPartitura.Partitura.Snippets, playerView);
-		}
-
-		private PlayerMemento LoadPlayer(string partituraRuntimePath)
-		{
-			if (!_fileSystem.FileExists(partituraRuntimePath)) return new PlayerMemento();
-
-			return JsonSerializer.Deserialize<PlayerMemento>(
-				_fileSystem.ReadFile(partituraRuntimePath));
-		}
-
-		private void SavePlayer(PlayerMemento memento, string runtimePath)
-		{
-			var aString = JsonSerializer.Serialize(memento);
-			_fileSystem.WriteFile(runtimePath, aString);
 		}
 	}
 }
